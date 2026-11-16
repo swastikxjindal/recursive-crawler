@@ -1,19 +1,14 @@
 {
-    "name": "recursive-crawler",
-    "module": "index.ts",
-    "type": "module",
-    "scripts": {
-        "dev": "bun src/index.ts"
-    },
-    "devDependencies": {
-        "@types/bun": "latest",
-        "@types/jsdom": "^21.1.6",
-        "jest": "^29.7.0"
-    },
-    "peerDependencies": {
-        "typescript": "^5.0.0"
-    },
-    "dependencies": {
-        "jsdom": "^24.1.0"
-    }
+  "name": "recursive-crawler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/crawl.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": { "jsdom": "24.1.3" }
 }
