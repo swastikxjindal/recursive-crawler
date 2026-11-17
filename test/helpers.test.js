@@ -1,13 +1,14 @@
-import { test, expect } from "@jest/globals";
+import { test } from "node:test";
+import assert from "node:assert/strict";
 
-import { normalizeURL, getURLsFromHTML } from "./crawl";
+import { normalizeURL, getURLsFromHTML } from "../src/crawl.js";
 
 test("normalizeURL strip protocol", () => {
     const input = "https://blog.boot.dev/path";
     const actual = normalizeURL(input);
     const expected = "blog.boot.dev/path";
 
-    expect(actual).toEqual(expected);
+    assert.deepEqual(actual, expected);
 });
 
 test("normalizeURL strip trail slash", () => {
@@ -15,7 +16,7 @@ test("normalizeURL strip trail slash", () => {
     const actual = normalizeURL(input);
     const expected = "blog.boot.dev/path";
 
-    expect(actual).toEqual(expected);
+    assert.deepEqual(actual, expected);
 });
 
 test("normalizeURL UPPER case", () => {
@@ -23,7 +24,7 @@ test("normalizeURL UPPER case", () => {
     const actual = normalizeURL(input);
     const expected = "blog.boot.dev/path";
 
-    expect(actual).toEqual(expected);
+    assert.deepEqual(actual, expected);
 });
 
 test("normalizeURL strip HTTP", () => {
@@ -31,7 +32,7 @@ test("normalizeURL strip HTTP", () => {
     const actual = normalizeURL(input);
     const expected = "blog.boot.dev/path";
 
-    expect(actual).toEqual(expected);
+    assert.deepEqual(actual, expected);
 });
 
 test("get absolute URL from HTML", () => {
@@ -47,9 +48,9 @@ test("get absolute URL from HTML", () => {
 
     const inputBaseURL = "https://blog.boot.dev";
     const actual = getURLsFromHTML(inputHTMLBody, inputBaseURL);
-    const expected: string[] = ["https://blog.boot.dev/path"];
+    const expected = ["https://blog.boot.dev/path"];
 
-    expect(actual).toEqual(expected);
+    assert.deepEqual(actual, expected);
 });
 
 test("get relative URL from HTML", () => {
@@ -65,9 +66,9 @@ test("get relative URL from HTML", () => {
 
     const inputBaseURL = "https://blog.boot.dev";
     const actual = getURLsFromHTML(inputHTMLBody, inputBaseURL);
-    const expected: string[] = ["https://blog.boot.dev/path/"];
+    const expected = ["https://blog.boot.dev/path/"];
 
-    expect(actual).toEqual(expected);
+    assert.deepEqual(actual, expected);
 });
 
 test("get both types of URLs from HTML", () => {
@@ -86,12 +87,12 @@ test("get both types of URLs from HTML", () => {
 
     const inputBaseURL = "https://blog.boot.dev";
     const actual = getURLsFromHTML(inputHTMLBody, inputBaseURL);
-    const expected: string[] = [
+    const expected = [
         "https://blog.boot.dev/path1/",
         "https://blog.boot.dev/path2/",
     ];
 
-    expect(actual).toEqual(expected);
+    assert.deepEqual(actual, expected);
 });
 
 test("get invalid URLs from HTML", () => {
@@ -107,7 +108,7 @@ test("get invalid URLs from HTML", () => {
 
     const inputBaseURL = "https://blog.boot.dev";
     const actual = getURLsFromHTML(inputHTMLBody, inputBaseURL);
-    const expected: string[] = [];
+    const expected = [];
 
-    expect(actual).toEqual(expected);
+    assert.deepEqual(actual, expected);
 });
