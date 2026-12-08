@@ -1,7 +1,5 @@
 # Recursive Crawler for Node.js
 
-A JavaScript port of [kulvirdotgg/recursive-crawler](https://github.com/kulvirdotgg/recursive-crawler) at commit `1a7467b`. It follows hyperlinks depth-first on the starting hostname and prints the number of times each page was encountered.
-
 ## Run
 
 Install Node.js 22 or newer with npm. Extract the ZIP, open a terminal in its parent directory, and run:
